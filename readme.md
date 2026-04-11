@@ -1,45 +1,45 @@
 # QR Code & Password Generator CLI
 
-Uma ferramenta simples de **linha de comando (CLI)** desenvolvida em **Node.js** para gerar **QR Codes** e **senhas aleatórias configuráveis** diretamente no terminal.
+A simple **command-line (CLI)** tool built with **Node.js** to generate **QR Codes** and **configurable random passwords** directly in the terminal.
 
-Este projeto foi criado com fins de estudo, com o objetivo de praticar conceitos importantes do desenvolvimento backend, como:
+This project was created for learning purposes, with the goal of practicing important backend development concepts such as:
 
-* organização de código
-* modularização
-* separação de responsabilidades
-* uso de variáveis de ambiente
-* interação via terminal
-
----
-
-# Funcionalidades
-
-Atualmente o projeto possui duas ferramentas principais.
-
-## Gerador de QR Code
-
-Permite gerar um **QR Code diretamente no terminal** a partir de um link fornecido pelo usuário.
-
-Opções disponíveis:
-
-* QR Code normal
-* QR Code compacto (ideal para visualização no terminal)
+- Code organization
+- Modularization
+- Separation of concerns
+- Environment variables
+- Terminal interaction
 
 ---
 
-## Gerador de Senhas
+## Features
 
-Gera **senhas aleatórias configuráveis**, utilizando regras definidas por **variáveis de ambiente**.
+The project currently has two main tools.
 
-O gerador garante:
+### QR Code Generator
 
-* uso das categorias de caracteres habilitadas
-* pelo menos um caractere de cada categoria ativa
-* embaralhamento da senha para evitar padrões previsíveis
+Generates a **QR Code directly in the terminal** from a link provided by the user.
+
+Available options:
+
+- Normal QR Code
+- Compact QR Code (ideal for terminal display)
 
 ---
 
-# Estrutura do Projeto
+### Password Generator
+
+Generates **configurable random passwords** using rules defined by **environment variables**.
+
+The generator ensures:
+
+- Use of all enabled character categories
+- At least one character from each active category
+- Password shuffling to avoid predictable patterns
+
+---
+
+## Project Structure
 
 ```
 src
@@ -64,90 +64,82 @@ src
 
 ---
 
-# Instalação
+## Installation
 
-Clone o repositório:
+Clone the repository:
 
-```
-git clone https://github.com/seu-usuario/seu-repositorio.git
-```
-
-Entre na pasta do projeto:
-
-```
-cd nome-do-projeto
+```bash
+git clone https://github.com/your-username/your-repository.git
 ```
 
-Instale as dependências:
+Enter the project folder:
 
+```bash
+cd project-name
 ```
+
+Install dependencies:
+
+```bash
 npm install
 ```
 
-Execute o projeto:
+Run the project:
 
-```
+```bash
 node src/index.js
 ```
 
 ---
 
-# Exemplo de Uso
+## Usage
 
-Ao executar o projeto:
+When you run the project:
 
-```
+```bash
 node src/index.js
 ```
 
-Você verá o menu no terminal:
+You will see the menu in the terminal:
 
 ```
-Choose your tool (1 - QRCODE ou 2 - PASSWORD)
+Choose your tool (1 - QRCODE or 2 - PASSWORD)
 ```
 
 ---
 
-## Gerando uma senha
+### Generating a password
 
 ```
-Choose your tool (1 - QRCODE ou 2 - PASSWORD)
-
+Choose your tool (1 - QRCODE or 2 - PASSWORD)
 2
-
 Password generated with success:
-
 k8a92js0qpl2
 ```
 
 ---
 
-## Gerando um QR Code
+### Generating a QR Code
 
 ```
-Choose your tool (1 - QRCODE ou 2 - PASSWORD)
-
+Choose your tool (1 - QRCODE or 2 - PASSWORD)
 1
-
 Provide your link to generate your QR CODE
 https://google.com
-
 QR Code generated with success
 ```
 
-O QR Code será exibido diretamente no terminal.
+The QR Code will be displayed directly in the terminal.
 
 ---
 
-# Variáveis de Ambiente
+## Environment Variables
 
-O gerador de senhas utiliza **variáveis de ambiente** para definir as regras da senha.
+The password generator uses **environment variables** to define the password rules.
 
-Crie um arquivo `.env` na raiz do projeto:
+Create a `.env` file at the project root:
 
-Cole as seguintes variáveis no arquivo:
-
-```
+```env
 UPPERCASE_LETTERS=false
 LOWERCASE_LETTERS=true
 NUMBERS=true
@@ -157,21 +149,21 @@ PASSWORD_LENGTH=12
 
 ---
 
-# Explicação das Variáveis De Ambiente
+## Environment Variables Reference
 
-| Variável           | Descrição                                |
-| ------------------ | ---------------------------------------- |
-| UPPERCASE_LETTERS  | Permite utilizar letras maiúsculas (A-Z) |
-| LOWERCASE_LETTERS  | Permite utilizar letras minúsculas (a-z) |
-| NUMBERS            | Permite utilizar números (0-9)           |
-| SPECIAL_CHARACTERS | Permite utilizar caracteres especiais    |
-| PASSWORD_LENGTH    | Define o tamanho da senha gerada         |
+| Variable           | Description                                   |
+|--------------------|-----------------------------------------------|
+| UPPERCASE_LETTERS  | Allow uppercase letters (A-Z)                 |
+| LOWERCASE_LETTERS  | Allow lowercase letters (a-z)                 |
+| NUMBERS            | Allow numbers (0-9)                           |
+| SPECIAL_CHARACTERS | Allow special characters                      |
+| PASSWORD_LENGTH    | Defines the length of the generated password  |
 
 ---
 
-# Exemplo de Configuração
+## Configuration Example
 
-```
+```env
 UPPERCASE_LETTERS=true
 LOWERCASE_LETTERS=true
 NUMBERS=true
@@ -179,35 +171,39 @@ SPECIAL_CHARACTERS=true
 PASSWORD_LENGTH=16
 ```
 
-Neste exemplo, a senha poderá conter:
+In this example, the password may contain:
 
-* letras maiúsculas
-* letras minúsculas
-* números
-* caracteres especiais
+- Uppercase letters
+- Lowercase letters
+- Numbers
+- Special characters
 
-Com **16 caracteres de comprimento**.
-
----
-
-# Arquivo `.env.example`
-
-esse arquivo serve como exemplo para o .env original que deve ser adicionado.
+With a length of **16 characters**.
 
 ---
 
-# Tecnologias Utilizadas
+## `.env.example`
 
-* Node.js
-* prompt
-* chalk
-* qrcode-terminal
+An `.env.example` file is included at the project root as a reference for the required environment variables. Copy it and fill in your own values:
+
+```bash
+cp .env.example .env
+```
 
 ---
 
-# Melhorias Futuras
+## Technologies
 
-Ideias para evolução futura do projeto:
+- Node.js
+- prompt
+- chalk
+- qrcode-terminal
 
-* transformar as funcionalidades em **API REST**
-* Mais utilidades voltadas para **e-commerce**
+---
+
+## Roadmap
+
+Ideas for future development:
+
+- [ ] Transform features into a **REST API**
+- [ ] More utilities focused on **e-commerce**
